@@ -37,7 +37,13 @@ let investigationTimerStarted = false;
 let currentStage = "opening";
 // Change the story image.
 function changeImage(filename) {
-    storyImage.src = "img/" + filename;
+    if (!filename){
+        storyImage.style.display = "none";
+    }
+    else {
+            storyImage.style.display = "block";
+            storyImage.src = "images/" + filename;
+    }
 }
 
 // Update the player's score.
@@ -267,7 +273,7 @@ function showOpening() {
         "Before heading to the cabin, everyone stops at a nearby gas station to grab some last-minute supplies."
     );
 
-    changeImage("");
+    changeImage("huntedCabin.png");
 
     choiceOne.textContent = "Continue";
     choiceTwo.style.display = "none";
@@ -281,7 +287,7 @@ function showGasStation() {
         "After getting everything they need, the group leaves the gas station and heads to the cabin."
     );
 
-    changeImage("");
+    changeImage("gasStation.png");
 
     choiceOne.textContent = "Continue";
     choiceTwo.style.display = "none";
@@ -295,7 +301,7 @@ function showCabinArrival() {
         "When the backup lights come on, everyone realizes that the safe is wide open and everything inside is gone."
     );
 
-    changeImage("");
+    changeImage("cabinSafe.png");
 
     choiceOne.textContent = "Continue";
     choiceTwo.style.display = "none";
@@ -326,7 +332,8 @@ function showBasement() {
         breakerPuzzleActive = true;
 
         addJournalEntry("The breaker box needs a 4-letter password. Enter the answer below.");
-    changeImage("");
+
+    changeImage("basementSearch.png");
     
     if (!basementSearched) {
         addToInventory("Broken Cellar Latch");
@@ -345,7 +352,8 @@ function showKitchen() {
         "Sophie remembers sharing the safe passcode at the gas station, and Julie remembers Budd mentioning that his grandfather once owned the cabin."
     );
 
-    changeImage("");
+    changeImage("groupDiscussion.png");
+
     if (!kitchenSearched) {
         addToInventory("Old Truck Testimony");
         addToInventory("Shared Passcode Clue");
@@ -363,7 +371,8 @@ function showStudy() {
         "That means whoever opened the safe probably knew the code instead of breaking into it."
     );
 
-    changeImage("");
+    changeImage("safeAccess942pm.png");
+
     if (!studySearched) {
         addToInventory("Safe Audit Log");
         addJournalEntry("The safe was opened with a temporary passcode at 9:42 PM.");
@@ -371,12 +380,14 @@ function showStudy() {
     }
     checkInvestigationComplete();
 }
+
 function checkInvestigationComplete() {
     if (basementSearched && kitchenSearched && studySearched) {
         clearInterval(countdownTimer);
         showConfrontation();
     }
 }
+
 function showConfrontation() {
     inConfrontation = true;
     
@@ -386,7 +397,7 @@ function showConfrontation() {
         "Now you have to decide who you think stole everything."
     );
 
-    changeImage("");
+    changeImage("groupDiscussion.png");
 
     choiceOne.textContent = "Accuse Sophie";
     choiceTwo.textContent = "Accuse Budd";
@@ -401,6 +412,7 @@ function showInnocentSuspectEnding() {
         "After looking over the evidence again, it becomes clear that Sophie did not steal anything.",
         "By focusing on the wrong person, you gave the real thief a chance to get away."
     );
+
     endGame();
 }
 
