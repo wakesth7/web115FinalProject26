@@ -1,0 +1,14 @@
+1. Hints for breakerbox puzzle would be helpful. What you all think?
+
+2. Score update 
+
+3. Clear the Journal entry when switching buttons
+
+//
+I updated the changeImage function and added individual images to the story callings. 
+So far I have three images catered towards showOpening(), showGasStation() and showCabinArrival()
+
+
+
+
+    
