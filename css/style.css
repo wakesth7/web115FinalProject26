@@ -1,0 +1,97 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    display:flex; 
+    background: linear-gradient(135deg, #1b2621 0%, #0f1419 100%);
+    margin: 0;
+    padding: 8px 20px 10px;
+}
+
+main {
+    max-width: 850px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 16px 24px; /* Reduced top/bottom padding from 30px */
+    border-radius: 12px;
+    /* Warm off-white / parchment tint instead of stark white */
+    background-color: #fcfbf9;
+    /* Adds depth so the card floats over the dark background */
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+h1, #story-title {
+    text-align: center;
+    font-size: 1.75rem; 
+    margin-top: 2px; 
+    margin-bottom: 8px; 
+}
+
+#story-area {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1rem; 
+}
+
+#story-image {
+    max-width: 100%;
+    max-height: 34vh; /*makes sure the images are not taking over the entire 900px allowed*/
+    width: auto; 
+    height: auto;
+    display: block; 
+    /*margin: 15px 0;*/
+    margin: 10px auto;
+    border-radius: 8px;
+}
+
+#choices {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+button {
+    font-size: 1rem;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+section {
+    margin-bottom: 8px;
+}
+
+#inventory-list {
+    padding-left: 20px;
+}
+
+#journal-log {
+    border: 1px solid #ccc;
+    padding: 10px;
+    min-height: 55px;
+    font-size: 0.95rem; 
+}
+
+#input-area {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#story-input {
+    flex: 1;
+    padding: 8px;
+    font-size: 1rem; 
+}
+
+#tooltip {
+    display: none;
+    margin-top: 10px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+}
