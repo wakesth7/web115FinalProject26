@@ -134,6 +134,7 @@ choiceThree.addEventListener("click", function () {
         showStudy();
     }
 });
+
 // Validate typed user input.
 function validateStoryInput(input) {
     const pattern = /^[A-Za-z0-9 ]+$/;
@@ -230,6 +231,7 @@ function startCountdown() {
         }
     }, 1000);
 }
+
 function getGameState() {
     return {
         currentScene: currentScene,
@@ -266,6 +268,7 @@ function loadSavedGame() {
         addJournalEntry("Saved game loaded.");
     }
 }
+
 function showOpening() {
     displayStoryText(
         "You and six of your closest college friends decide to take one last trip together after graduation.",
@@ -397,7 +400,7 @@ function showConfrontation() {
         "Now you have to decide who you think stole everything."
     );
 
-    changeImage("groupDiscussion.png");
+    changeImage("");
 
     choiceOne.textContent = "Accuse Sophie";
     choiceTwo.textContent = "Accuse Budd";
