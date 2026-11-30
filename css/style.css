@@ -5,10 +5,6 @@
 
 body {
     font-family: Arial, sans-serif;
-    /*background-color: #f4f4f4;
-    margin: 0;
-    padding: 20px;*/
-   
     display:flex; 
     background: linear-gradient(135deg, #1b2621 0%, #0f1419 100%);
     margin: 0;
@@ -19,21 +15,19 @@ main {
     max-width: 850px;
     margin: 0 auto;
     height: 100%;
-    /*font-size: 18px; /*Overwrites*/
-    /*line-height: 1.6;*/
-    /*background-color: white;*/
     padding: 16px 24px; /* Reduced top/bottom padding from 30px */
     border-radius: 12px;
-    /*border-radius: 8px;*/
     /* Warm off-white / parchment tint instead of stark white */
     background-color: #fcfbf9;
     /* Adds depth so the card floats over the dark background */
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
-#story-title {
+h1, #story-title {
     text-align: center;
-    font-size: 1.25rem; 
+    font-size: 1.75rem; 
+    margin-top: 2px; 
+    margin-bottom: 8px; 
 }
 
 #story-area {
@@ -44,7 +38,7 @@ main {
 
 #story-image {
     max-width: 100%;
-    max-height: 30vh; /*makes sure the images are not taking over the entire 900px allowed*/
+    max-height: 34vh; /*makes sure the images are not taking over the entire 900px allowed*/
     width: auto; 
     height: auto;
     display: block; 
@@ -68,7 +62,7 @@ button {
 }
 
 section {
-    margin-bottom: 20px;
+    margin-bottom: 8px;
 }
 
 #inventory-list {
