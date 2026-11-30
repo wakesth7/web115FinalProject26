@@ -10,7 +10,7 @@ const choiceTwo = document.getElementById("choice-two");
 const choiceThree = document.getElementById("choice-three");
 
 const inventoryList = document.getElementById("inventory-list");
-const scoreDisplay = document.getElementById("score");
+const clueCountDisplay = document.getElementById("clue-count");
 
 const journalLog = document.getElementById("journal-log");
 
@@ -21,7 +21,6 @@ const tooltip = document.getElementById("tooltip");
 
 // Basic game state
 let currentScene = 0;
-let score = 0;
 let inventory = [];
 let gameOver = false;
 
@@ -35,15 +34,10 @@ let breakerAttempts = 0;
 let investigationTimerStarted = false;
 
 let currentStage = "opening";
+
 // Change the story image.
 function changeImage(filename) {
     storyImage.src = "img/" + filename;
-}
-
-// Update the player's score.
-function updateScore(amount) {
-    score += amount;
-    scoreDisplay.textContent = score;
 }
 
 // Add an item to the inventory.
@@ -54,6 +48,8 @@ function addToInventory(itemName) {
     listItem.textContent = itemName;
 
     inventoryList.appendChild(listItem);
+
+    clueCountDisplay.textContent = inventory.length;
 }
 
 // Add a new entry to the journal.
@@ -227,7 +223,6 @@ function startCountdown() {
 function getGameState() {
     return {
         currentScene: currentScene,
-        score: score,
         inventory: inventory,
         gameOver: gameOver
     };
@@ -243,11 +238,10 @@ function loadSavedGame() {
 
     if (savedState !== null) {
         currentScene = savedState.currentScene;
-        score = savedState.score;
         inventory = savedState.inventory;
         gameOver = savedState.gameOver;
 
-        scoreDisplay.textContent = score;
+        clueCountDisplay.textContent = inventory.length;
 
         inventoryList.innerHTML = "";
 
