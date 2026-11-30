@@ -5,6 +5,8 @@
 
 3. Clear the Journal entry when switching buttons
 
+4. Can't generate images for three simulataneous story clicks 
+
 //
 I updated the changeImage function and added individual images to the story callings. 
 So far I have six images catered towards showOpening(), showGasStation() showCabinArrival() showBasement()
