@@ -1,45 +1,56 @@
+* {
+    box-sizing: border-box;
+}
+
+
 body {
     font-family: Arial, sans-serif;
     /*background-color: #f4f4f4;
     margin: 0;
     padding: 20px;*/
+   
+    display:flex; 
     background: linear-gradient(135deg, #1b2621 0%, #0f1419 100%);
-    min-height: 100vh; /* Ensures full screen height */
     margin: 0;
-    padding: 30px 20px;
+    padding: 8px 20px 10px;
 }
 
 main {
-    max-width: 900px;
+    max-width: 850px;
     margin: 0 auto;
-    font-size: 18px; /*Overwrites*/
-    line-height: 1.6;
+    height: 100%;
+    /*font-size: 18px; /*Overwrites*/
+    /*line-height: 1.6;*/
     /*background-color: white;*/
-    padding: 20px;
+    padding: 16px 24px; /* Reduced top/bottom padding from 30px */
+    border-radius: 12px;
     /*border-radius: 8px;*/
     /* Warm off-white / parchment tint instead of stark white */
     background-color: #fcfbf9;
-    padding: 30px;
-    border-radius: 12px;
     /* Adds depth so the card floats over the dark background */
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 }
 
 #story-title {
     text-align: center;
-    font-size: 2rem; 
+    font-size: 1.25rem; 
 }
 
 #story-area {
     text-align: center;
-    margin-bottom: 20px;
-    font-size: 1.1rem; 
+    margin-bottom: 15px;
+    font-size: 1rem; 
 }
 
 #story-image {
     max-width: 100%;
+    max-height: 30vh; /*makes sure the images are not taking over the entire 900px allowed*/
+    width: auto; 
     height: auto;
-    margin: 15px 0;
+    display: block; 
+    /*margin: 15px 0;*/
+    margin: 10px auto;
+    border-radius: 8px;
 }
 
 #choices {
@@ -67,7 +78,7 @@ section {
 #journal-log {
     border: 1px solid #ccc;
     padding: 10px;
-    min-height: 80px;
+    min-height: 55px;
     font-size: 0.95rem; 
 }
 
