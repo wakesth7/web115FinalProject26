@@ -12,6 +12,8 @@ body {
 main {
     max-width: 900px;
     margin: 0 auto;
+    font-size: 18px; /*Overwrites*/
+    line-height: 1.6;
     /*background-color: white;*/
     padding: 20px;
     /*border-radius: 8px;*/
@@ -25,11 +27,13 @@ main {
 
 #story-title {
     text-align: center;
+    font-size: 2rem; 
 }
 
 #story-area {
     text-align: center;
     margin-bottom: 20px;
+    font-size: 1.1rem; 
 }
 
 #story-image {
@@ -41,11 +45,13 @@ main {
 #choices {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 15px;
 }
 
 button {
+    font-size: 1rem;
     padding: 10px 16px;
     cursor: pointer;
 }
@@ -62,6 +68,7 @@ section {
     border: 1px solid #ccc;
     padding: 10px;
     min-height: 80px;
+    font-size: 0.95rem; 
 }
 
 #input-area {
@@ -73,6 +80,7 @@ section {
 #story-input {
     flex: 1;
     padding: 8px;
+    font-size: 1rem; 
 }
 
 #tooltip {
