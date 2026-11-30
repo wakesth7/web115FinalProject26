@@ -10,7 +10,7 @@ const choiceTwo = document.getElementById("choice-two");
 const choiceThree = document.getElementById("choice-three");
 
 const inventoryList = document.getElementById("inventory-list");
-const scoreDisplay = document.getElementById("score");
+const clueCountDisplay = document.getElementById("clue-count");
 
 const journalLog = document.getElementById("journal-log");
 
@@ -47,10 +47,10 @@ function changeImage(filename) {
 }
 
 // Update the player's score.
-function updateScore(amount) {
-    score += amount;
-    scoreDisplay.textContent = score;
-}
+// /function updateScore(amount) {
+//     score += amount;
+//     scoreDisplay.textContent = score;
+// }
 
 // Add an item to the inventory.
 function addToInventory(itemName) {
@@ -60,6 +60,9 @@ function addToInventory(itemName) {
     listItem.textContent = itemName;
 
     inventoryList.appendChild(listItem);
+
+    clueCountDisplay.textContent = inventory.length;
+
 }
 
 // Add a new entry to the journal.
@@ -255,7 +258,7 @@ function loadSavedGame() {
         inventory = savedState.inventory;
         gameOver = savedState.gameOver;
 
-        scoreDisplay.textContent = score;
+        clueCountDisplay.textContent = inventory.length;
 
         inventoryList.innerHTML = "";
 
