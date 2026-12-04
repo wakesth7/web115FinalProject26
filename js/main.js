@@ -351,12 +351,12 @@ function showBasement() {
         "When you look outside, you also notice large tire tracks and leaked coolant in the snow."
     );
     changeImage("basementSearch.png")
-    currentHint = "Take a closer look at the cellar window.";
+    currentHint = "I am a four-letter word and I live inside a fuse box. When I go out, the lights go out! What am I?";
 
     if (!basementSearched) {
         breakerPuzzleActive = true;
 
-        addJournalEntry("The breaker box needs a 4-letter password. Enter the answer below.");
+        addJournalEntry("The breaker box needs a 4-letter password. Hover over the image for a hint, then enter your answer below.");
 
         addToInventory("Broken Cellar Latch");
         addToInventory("Size 12 Boot Print");
