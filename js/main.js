@@ -237,19 +237,29 @@ let countdown = 10;
 let countdownTimer;
 
 function startCountdown() {
-    countdown = 90;
+    countdown = 300;
+
+    addJournalEntry("You have five minutes to complete your investigation.");
 
     countdownTimer = setInterval(function () {
         countdown--;
 
         console.log("Time remaining:", countdown);
 
+        if (countdown === 120) {
+            addJournalEntry("Time is running out. Make sure you have collected all the evidence.");
+        }
+
+        if (countdown === 60) {
+            addJournalEntry("Only one minute remains to finish your investigation.");
+        }
+
         if (countdown <= 0) {
             clearInterval(countdownTimer);
 
             if (!gameOver) {
                 showColdCaseEnding();
-        }
+            }
         }
     }, 1000);
 }
