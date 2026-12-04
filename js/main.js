@@ -181,9 +181,11 @@ document.addEventListener("keydown", function (event) {
 });
 
 // Show a hint when the user hovers over the story image.
-storyImage.addEventListener("mouseover", function () {
+storyImage.addEventListener("mouseover", function (event) {
     tooltip.textContent = "Hint goes here.";
     tooltip.style.display = "block";
+    tooltip.style.left = event.pageX + 10 + "px";
+    tooltip.style.top = event.pageY - 10 + "px";
 });
 
 // Hide the hint when the mouse leaves the story image.
