@@ -33,6 +33,7 @@ let inConfrontation = false;
 let breakerPuzzleActive = false;
 let breakerAttempts = 0;
 let investigationTimerStarted = false;
+let currentHint = "";
 
 let currentStage = "opening";
 // Change the story image.
@@ -104,6 +105,16 @@ choiceOne.addEventListener("click", function () {
         choiceTwo.style.display = "inline-block";
         choiceThree.style.display = "inline-block";
 
+        return;
+    }
+
+    if (currentStage === "investigation-complete") {
+        currentStage = "confrontation";
+
+        choiceTwo.style.display = "inline-block";
+        choiceThree.style.display = "inline-block";
+
+        showConfrontation();
         return;
     }
 
@@ -195,9 +206,13 @@ document.addEventListener("keydown", function (event) {
 });
 
 // Show a hint when the user hovers over the story image.
-storyImage.addEventListener("mouseover", function () {
-    tooltip.textContent = "Hint goes here.";
-    tooltip.style.display = "block";
+storyImage.addEventListener("mouseover", function (event) {
+    if (currentHint !== "") {
+        tooltip.textContent = currentHint;
+        tooltip.style.display = "block";
+        tooltip.style.left = event.pageX + 10 + "px";
+        tooltip.style.top = event.pageY - 10 + "px";
+    }
 });
 
 // Hide the hint when the mouse leaves the story image.
@@ -335,13 +350,14 @@ function showBasement() {
         "The cellar window has a broken latch, and nearby you find what looks like a size 12 work boot print.",
         "When you look outside, you also notice large tire tracks and leaked coolant in the snow."
     );
+    changeImage("basementSearch.png")
+    currentHint = "Take a closer look at the cellar window.";
+
+    if (!basementSearched) {
         breakerPuzzleActive = true;
 
         addJournalEntry("The breaker box needs a 4-letter password. Enter the answer below.");
 
-    changeImage("basementSearch.png");
-    
-    if (!basementSearched) {
         addToInventory("Broken Cellar Latch");
         addToInventory("Size 12 Boot Print");
         addToInventory("Tire Tracks and Coolant");
@@ -359,6 +375,7 @@ function showKitchen() {
     );
 
     changeImage("groupDiscussion.png");
+    currentHint = "Pay attention to what each friend remembers.";
 
     if (!kitchenSearched) {
         addToInventory("Old Truck Testimony");
@@ -378,6 +395,7 @@ function showStudy() {
     );
 
     changeImage("safeAccess942pm.png");
+    currentHint = "Check the time the safe was opened.";
 
     if (!studySearched) {
         addToInventory("Safe Audit Log");
@@ -390,7 +408,12 @@ function showStudy() {
 function checkInvestigationComplete() {
     if (basementSearched && kitchenSearched && studySearched) {
         clearInterval(countdownTimer);
-        showConfrontation();
+
+        choiceOne.textContent = "Continue to Accusation";
+        choiceTwo.style.display = "none";
+        choiceThree.style.display = "none";
+
+        currentStage = "investigation-complete";
     }
 }
 
@@ -404,6 +427,7 @@ function showConfrontation() {
     );
 
     changeImage("");
+    currentHint = "Consider who knew the passcode and the cabin layout.";
 
     choiceOne.textContent = "Accuse Sophie";
     choiceTwo.textContent = "Accuse Budd";
@@ -473,5 +497,8 @@ function endGame() {
 
     storyInput.disabled = true;
     submitAnswer.disabled = true;
+    
+    currentHint = "";
+    tooltip.style.display = "none"; 
 }
 showOpening();
