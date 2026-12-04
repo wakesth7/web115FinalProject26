@@ -34,6 +34,7 @@ let breakerPuzzleActive = false;
 let breakerAttempts = 0;
 let investigationTimerStarted = false;
 let currentHint = "";
+let powerRestored = false;
 
 let currentStage = "opening";
 // Change the story image.
@@ -175,6 +176,9 @@ submitAnswer.addEventListener("click", function () {
             addJournalEntry("The breaker box unlocks and the power comes back on.");
             breakerPuzzleActive = false;
             breakerAttempts = 0;
+            powerRestored = true;
+
+            checkInvestigationComplete();
         } else {
             breakerAttempts++;
 
@@ -406,7 +410,7 @@ function showStudy() {
 }
 
 function checkInvestigationComplete() {
-    if (basementSearched && kitchenSearched && studySearched) {
+    if (basementSearched && kitchenSearched && studySearched && powerRestored) {
         clearInterval(countdownTimer);
 
         choiceOne.textContent = "Continue to Accusation";
