@@ -349,6 +349,9 @@ function showInvestigationChoice() {
         "You decide to look around the cabin and try to figure out what happened to everyone's belongings.",
         "Where do you want to investigate first?"
     );
+
+    changeImage("lookAroundCabin.png");
+
         if (!investigationTimerStarted) {
             startCountdown();
             investigationTimerStarted = true;
@@ -365,6 +368,7 @@ function showBasement() {
         "When you look outside, you also notice large tire tracks and leaked coolant in the snow."
     );
     changeImage("basementSearch.png")
+
     currentHint = "I am a four-letter word and I live inside a fuse box. When I go out, the lights go out! What am I?";
 
     if (!basementSearched) {
@@ -388,7 +392,8 @@ function showKitchen() {
         "Sophie remembers sharing the safe passcode at the gas station, and Julie remembers Budd mentioning that his grandfather once owned the cabin."
     );
 
-    changeImage("groupDiscussion.png");
+    changeImage("friendsDiscussion.png");
+
     currentHint = "Pay attention to what each friend remembers.";
 
     if (!kitchenSearched) {
@@ -490,6 +495,9 @@ function showTrappedInDarkEnding() {
         "Without the security information, there is not enough evidence to continue the investigation.",
         "The group has no choice but to wait out the rest of the storm in the dark."
     );
+
+    changeImage("trappedEnding.png");
+
     endGame();
 }
 
