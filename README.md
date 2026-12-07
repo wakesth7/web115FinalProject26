@@ -111,4 +111,4 @@ Each team member works on their own branch and submits changes to `main` through
 
 ## Citation 
 
-* **Storyline Images:** All images located in the `images/` folder were generated using [ChatGPT](https://chatgpt.com) by OpenAI to match the game's storyline.
+* **Storyline Images:** Some images located in the `images/` folder were generated using [ChatGPT](https://chatgpt.com) by OpenAI to match the game's storyline.
