@@ -26,12 +26,24 @@ Back at the cabin, everyone get settled in—and before dinner, all friends lock
 * The Safe Override & Audit Log (Text Input): Players piece together a torn rental manual and receipt to enter a 4-digit diagnostic code into the electronic safe keypad, revealing whether the safe was opened with the passcode or bypassed.
 * The Final Accusation (Text Input): To trigger the finale, players must type who is responsible (a specific friend's name or "Stranger") along with the key piece of evidence proving their theory.
 
+
+
 ## Controls and Navigation
 
 - Use the choice buttons to make story decisions.
 - Use the text input when a scene requires an answer.
 - Keyboard controls may be used during certain scenes.
 - Inventory and score update as the player progresses.
+
+
+### Possible Outcomes (5 Endings)
+1. **Ending 1 — The Innocent Suspect (Accuse Sophie)
+2. **Ending 2 — The True Culprit (Accuse Budd - The Twist Ending)
+3. **Ending 3 — False Accusation
+4. **Ending 4 — Trapped in the Dark
+5. **Ending 5 — Cold Case
+
+---
 
 ## Story Flowchart
 
