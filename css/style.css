@@ -38,7 +38,7 @@ h1, #story-title {
 
 #story-image {
     max-width: 100%;
-    max-height: 34vh; /*makes sure the images are not taking over the entire 900px allowed*/
+    max-height: 34vh; /*makes sure the images are not taking over the entire 850px*/
     width: auto; 
     height: auto;
     display: block; 
