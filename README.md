@@ -97,6 +97,6 @@ flowchart TD
 
 Each team member works on their own branch and submits changes to `main` through pull requests.
 
-## Testing Notes
+## Citation 
 
-[Add testing notes here as the project develops.]
+* **Storyline Images:** All images located in the `images/` folder were generated using [ChatGPT](https://chatgpt.com) by OpenAI to match the game's storyline.
