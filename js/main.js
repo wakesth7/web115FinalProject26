@@ -34,6 +34,7 @@ let breakerPuzzleActive = false;
 let breakerAttempts = 0;
 let investigationTimerStarted = false;
 let currentHint = "";
+let powerRestored = false;
 
 let currentStage = "opening";
 // Change the story image.
@@ -175,6 +176,9 @@ submitAnswer.addEventListener("click", function () {
             addJournalEntry("The breaker box unlocks and the power comes back on.");
             breakerPuzzleActive = false;
             breakerAttempts = 0;
+            powerRestored = true;
+
+            checkInvestigationComplete();
         } else {
             breakerAttempts++;
 
@@ -233,19 +237,29 @@ let countdown = 10;
 let countdownTimer;
 
 function startCountdown() {
-    countdown = 90;
+    countdown = 300;
+
+    addJournalEntry("You have five minutes to complete your investigation.");
 
     countdownTimer = setInterval(function () {
         countdown--;
 
         console.log("Time remaining:", countdown);
 
+        if (countdown === 120) {
+            addJournalEntry("Time is running out. Make sure you have collected all the evidence.");
+        }
+
+        if (countdown === 60) {
+            addJournalEntry("Only one minute remains to finish your investigation.");
+        }
+
         if (countdown <= 0) {
             clearInterval(countdownTimer);
 
             if (!gameOver) {
                 showColdCaseEnding();
-        }
+            }
         }
     }, 1000);
 }
@@ -411,7 +425,7 @@ function showStudy() {
 }
 
 function checkInvestigationComplete() {
-    if (basementSearched && kitchenSearched && studySearched) {
+    if (basementSearched && kitchenSearched && studySearched && powerRestored) {
         clearInterval(countdownTimer);
 
         choiceOne.textContent = "Continue to Accusation";
